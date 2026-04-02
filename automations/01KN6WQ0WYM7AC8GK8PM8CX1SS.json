@@ -1,0 +1,117 @@
+{
+  "version": "2",
+  "flowTitle": "QR Code API - Create Node",
+  "trigger": {
+    "valid": true,
+    "type": "WEBHOOK",
+    "settings": {
+      "input": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "anyOf": [
+              {
+                "const": "url",
+                "title": "Website"
+              },
+              {
+                "const": "text",
+                "title": "Text"
+              },
+              {
+                "const": "email",
+                "title": "Email"
+              },
+              {
+                "const": "phone",
+                "title": "Phone"
+              },
+              {
+                "const": "wifi",
+                "title": "WiFi"
+              },
+              {
+                "const": "location",
+                "title": "Location"
+              }
+            ]
+          },
+          "title": {
+            "type": "string",
+            "description": "Input for title"
+          },
+          "qrCodeUrl": {
+            "type": "string",
+            "description": "Input for qrCodeUrl"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "actions": [
+    {
+      "name": "a1b2c3d4-e5f6-7890-abcd-111111111111",
+      "valid": false,
+      "displayName": "Create QR Code in Gallery",
+      "type": "PIECE",
+      "settings": {
+        "pieceName": "@taskade/automade-internalpiece-taskade",
+        "pieceVersion": "BLANK",
+        "actionName": "task.create",
+        "input": {
+          "fields": {
+            "@qr001": {
+              "data": {
+                "value": "{{ trigger[\"body\"][\"qrCodeUrl\"] }}"
+              },
+              "rank": "0",
+              "fieldId": "@qr001"
+            },
+            "@qr002": {
+              "data": {
+                "value": "{{ trigger[\"body\"][\"type\"] }}"
+              },
+              "rank": "1",
+              "fieldId": "@qr002"
+            }
+          },
+          "content": "{{ trigger[\"body\"][\"title\"] }}",
+          "projectId": {
+            "type": "flow-template-variable-input-type",
+            "id": "zCj1GDFVMrTatjWE"
+          }
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "type": "http_response",
+      "body": {
+        "type": "json",
+        "data": {
+          "type": "basic",
+          "payload": [
+            {
+              "success": "true"
+            },
+            {
+              "nodeId": "{{ a1b2c3d4-e5f6-7890-abcd-111111111111[\"nodeId\"] }}"
+            }
+          ]
+        }
+      },
+      "key": "trigger"
+    }
+  ],
+  "variables": {
+    "zCj1GDFVMrTatjWE": {
+      "id": "zCj1GDFVMrTatjWE",
+      "rank": "V",
+      "type": "string",
+      "format": "taskade-project-id"
+    }
+  }
+}
